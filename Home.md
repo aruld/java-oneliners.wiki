@@ -2,7 +2,7 @@
 
 Here is my take using Java 8: http://mkaz.com/solog/scala/10-scala-one-liners-to-impress-your-friends.html.
 
-I am punting on Sieve of Eratosthenes from the Scala version, which technically is not a one-liner.
+I am replacing Sieve of Eratosthenes with LINQ style builder as the former is technically not a one-liner in Scala.
 
 
 ## 1. Multiple Each Item in a List by 2
