@@ -76,6 +76,15 @@ I am punting on Sieve of Eratosthenes from the Scala version, which technically 
     long result = dataList.parallel().map(line -> processItem(line)).reduce(0L, (a, b) -> a + b);
 ```
 
+## 10. Ad-hoc queries over collections (LINQ in Java)
+
+```java
+    List<Album> sortedFavs = albums.stream()
+        .filter(a -> a.tracks.stream().anyMatch(t -> (t.rating >= 4)))
+        .sorted(comparing((Function<Album, String>) album -> album.name))
+        .into(new ArrayList<Album>());
+```
+
 ###Note:
 ^ I would still consider Try With Resources construct a one-liner.
 
