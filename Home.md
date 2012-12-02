@@ -15,8 +15,8 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ## 2. Sum a List of Numbers
 
 ```java
-    countTo(1000).stream().reduce(Integer::sum).get();//using method reference
-    countTo(1000).stream().map(i -> (int) i).sum();//using lambda
+    countTo(1000).stream().reduce(Integer::sum).get();
+    countTo(1000).stream().map(Integer::intValue).sum();
 ```
 
 ## 3. Verify if Exists in a String
