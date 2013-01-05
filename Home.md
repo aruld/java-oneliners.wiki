@@ -83,9 +83,9 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ```java
     // Find the names of albums that have at least one track rated four or higher, sorted by name.
     List<Album> sortedFavs = albums.stream()
-        .filter(a -> a.tracks.stream().anyMatch(t -> (t.rating >= 4)))
-        .sorted(comparing((Function<Album, String>) album -> album.name))
-        .into(new ArrayList<Album>());
+      .filter(a -> a.tracks.stream().anyMatch(t -> (t.rating >= 4)))
+      .sorted(comparing((Function<Album, String>) album -> album.name))
+      .into(new ArrayList<Album>());
 
     // Group album tracks by rating
     Map<Integer, Collection<Track>> tracksByRating = albums.stream()
