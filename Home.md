@@ -88,7 +88,9 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
         .into(new ArrayList<Album>());
 
     // Group album tracks by rating
-    Map<Integer, Collection<Track>> tracksByRating = albums.stream().mapMulti((Collector<Track> collector, Album element) -> collector.yield(element.tracks)).accumulate(Accumulators.<Track, Integer>groupBy(Track::getRating));
+    Map<Integer, Collection<Track>> tracksByRating = albums.stream()
+      .mapMulti((Collector<Track> collector, Album element) -> collector.yield(element.tracks))
+      .accumulate(Accumulators.<Track, Integer>groupBy(Track::getRating));
 ```
 
 ###Note:
