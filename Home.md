@@ -17,6 +17,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ```java
     intRange(1, 1000).sum();
     intRange(1, 1000).reduce(0, Integer::sum);
+    Streams.iterate(0, i -> i + 1).limit(1000).reduce(0, Integer::sum);
     Streams.iterateInt(0, i -> i + 1).limit(1000).reduce(0, Integer::sum);
 ```
 
@@ -92,7 +93,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 
     // Merge tracks from all albums
     List<Track> allTracks = albums.stream()
-      .mapMulti((Downstream<Track> downstream, Album element) -> downstream.yield(element.tracks))
+      .explode((Downstream<Track> downstream, Album element) -> downstream.send(element.tracks))
       .collect(Collectors.<Track>toList());
 
     // Group album tracks by rating
