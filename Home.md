@@ -67,17 +67,15 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ```java
     int min = Arrays.asList(14, 35, -7, 46, 98).stream().reduce(Integer::min).get();
     min = Arrays.asList(14, 35, -7, 46, 98).stream().min(Integer::compare).get();
-    min = Streams.intStream(Arrays.spliterator(new int[]{14, 35, -7, 46, 98}), StreamOpFlag.IS_SIZED).min().getAsInt();
 
     int max = Arrays.asList(14, 35, -7, 46, 98).stream().reduce(Integer::max).get();
     max = Arrays.asList(14, 35, -7, 46, 98).stream().max(Integer::compare).get();
-    max = Streams.intStream(Arrays.spliterator(new int[]{14, 35, -7, 46, 98}), StreamOpFlag.IS_SIZED).max().getAsInt();
 ```
 
 ## 9. Parallel Processing
 
 ```java
-    int result = dataList.parallelStream().map(line -> processItem(line)).sum();
+    long result = dataList.parallelStream().map(line -> processItem(line)).sum();
 ```
 
 ## 10. Ad-hoc queries over collections (LINQ in Java)
