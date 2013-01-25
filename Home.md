@@ -8,8 +8,9 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ## 1. Multiple Each Item in a List by 2
 
 ```java
-    intRange(1, 10).map(i -> i * 2).toArray();
-    intRange(1, 10).map(i -> i * 2).boxed().collect(Collectors.<Integer>toList());
+    // Range is half-open (exclusive) as in Python, unlike Scala.
+    int[] ia = intRange(1, 10).map(i -> i * 2).toArray();
+    List<Integer> result = intRange (1, 10).map(i -> i * 2).boxed().collect(toList());
 ```
 
 ## 2. Sum a List of Numbers
@@ -39,7 +40,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
     }
 
     try (BufferedReader reader = new BufferedReader(new FileReader("data.txt"))) {
-      List<String> fileLines = reader.lines().collect(Collectors.toCollection(() -> new LinkedList<String>()));
+      List<String> fileLines = reader.lines().collect(toCollection(LinkedList::new));
     }
 ```
 
@@ -92,11 +93,11 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
     // Merge tracks from all albums
     List<Track> allTracks = albums.stream()
       .explode((Downstream<Track> downstream, Album element) -> downstream.send(element.tracks))
-      .collect(Collectors.<Track>toList());
+      .collect(toList());
 
     // Group album tracks by rating
     Map<Integer, Collection<Track>> tracksByRating = allTracks.stream()
-      .collect(Collectors.<Track, Integer>groupBy(Track::getRating));
+      .collect(groupBy(Track::getRating));
 ```
 
 ###Note:
