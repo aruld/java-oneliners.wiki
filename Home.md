@@ -53,7 +53,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ## 6. Filter list of numbers
 
 ```java
-    Map<String, Collection<Integer>> result =  Arrays.asList(49, 58, 76, 82, 88, 90).stream().collect(groupBy(forPredicate((Integer i) -> i > 60, "passed", "failed")));
+    Map<String, Collection<Integer>> result =  Arrays.asList(49, 58, 76, 82, 88, 90).stream().collect(groupingBy(forPredicate((Integer i) -> i > 60, "passed", "failed")));
 ```
 
 ## 7. Fetch and Parse an XML web service^^
@@ -97,7 +97,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 
     // Group album tracks by rating
     Map<Integer, Collection<Track>> tracksByRating = allTracks.stream()
-      .collect(groupBy(Track::getRating));
+      .collect(groupingBy(Track::getRating));
 ```
 
 ###Note:
