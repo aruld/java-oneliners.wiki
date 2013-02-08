@@ -92,7 +92,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 
     // Merge tracks from all albums
     List<Track> allTracks = albums.stream()
-      .explode((Downstream<Track> downstream, Album element) -> downstream.send(element.tracks))
+      .flatMap((Album album) -> album.tracks.stream())
       .collect(toList());
 
     // Group album tracks by rating
