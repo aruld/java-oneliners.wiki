@@ -40,7 +40,11 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
     }
 
     try (BufferedReader reader = new BufferedReader(new FileReader("data.txt"))) {
-      List<String> fileLines = reader.lines().collect(toCollection(LinkedList::new));
+      List<String> fileLines = reader.lines().collect(toCollection(LinkedList<String>::new));
+    }
+
+    try (CloseableStream<String> lines = Files.lines(new File("data.txt").toPath(), Charset.defaultCharset())) {
+      List<String> fileLines = lines.collect(toCollection(LinkedList<String>::new));
     }
 ```
 
