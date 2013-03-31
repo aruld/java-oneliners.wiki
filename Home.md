@@ -57,7 +57,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ## 6. Filter list of numbers
 
 ```java
-    Map<String, Collection<Integer>> result =  Arrays.asList(49, 58, 76, 82, 88, 90).stream().collect(groupingBy(forPredicate((Integer i) -> i > 60, "passed", "failed")));
+    Map<String, List<Integer>> result =  Arrays.asList(49, 58, 76, 82, 88, 90).stream().collect(groupingBy(forPredicate((Integer i) -> i > 60, "passed", "failed")));
 ```
 
 ## 7. Fetch and Parse an XML web service^^
@@ -80,7 +80,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ## 9. Parallel Processing
 
 ```java
-    long result = dataList.parallelStream().map(line -> processItem(line)).sum();
+    long result = dataList.parallelStream().mapToInt(line -> processItem(line)).sum();
 ```
 
 ## 10. Ad-hoc queries over collections (LINQ in Java)
@@ -100,7 +100,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
       .collect(toList());
 
     // Group album tracks by rating
-    Map<Integer, Collection<Track>> tracksByRating = allTracks.stream()
+    Map<Integer, List<Track>> tracksByRating = allTracks.stream()
       .collect(groupingBy(Track::getRating));
 ```
 
