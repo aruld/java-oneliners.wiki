@@ -8,18 +8,18 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ## 1. Multiple Each Item in a List by 2
 
 ```java
-    // Range is half-open (exclusive) as in Python, unlike Scala.
-    int[] ia = intRange(1, 10).map(i -> i * 2).toArray();
-    List<Integer> result = intRange (1, 10).map(i -> i * 2).boxed().collect(toList());
+    // Range is half-open (exclusive) in Java, unlike Scala.
+    int[] ia = range(1, 10).map(i -> i * 2).toArray();
+    List<Integer> result = range(1, 10).map(i -> i * 2).boxed().collect(toList());
 ```
 
 ## 2. Sum a List of Numbers
 
 ```java
-    intRange(1, 1000).sum();
-    intRange(1, 1000).reduce(0, Integer::sum);
-    Streams.iterate(0, i -> i + 1).limit(1000).reduce(0, Integer::sum);
-    Streams.iterateInt(0, i -> i + 1).limit(1000).reduce(0, Integer::sum);
+    range(1, 1000).sum();
+    range(1, 1000).reduce(0, Integer::sum);
+    Stream.iterate(0, i -> i + 1).limit(1000).reduce(0, Integer::sum);
+    IntStream.iterate(0, i -> i + 1).limit(1000).reduce(0, Integer::sum);
 ```
 
 ## 3. Verify if Exists in a String
@@ -51,13 +51,13 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ## 5. Happy Birthday to You!
 
 ```java
-    intRange(1, 5).boxed().map(i -> { out.print("Happy Birthday "); if (i == 3) return "dear NAME"; else return "to You"; }).forEach(out::println);
+    range(1, 5).boxed().map(i -> { out.print("Happy Birthday "); if (i == 3) return "dear NAME"; else return "to You"; }).forEach(out::println);
 ```
 
 ## 6. Filter list of numbers
 
 ```java
-    Map<String, List<Integer>> result =  Arrays.asList(49, 58, 76, 82, 88, 90).stream().collect(groupingBy(forPredicate((Integer i) -> i > 60, "passed", "failed")));
+    Map<String, List<Integer>> result = Arrays.asList(49, 58, 76, 82, 88, 90).stream().collect(groupingBy(forPredicate((Integer i) -> i > 60, "passed", "failed")));
 ```
 
 ## 7. Fetch and Parse an XML web service^^
