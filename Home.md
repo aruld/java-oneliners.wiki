@@ -29,7 +29,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
     final String tweet = "The quick brown fox jumps over a lazy dog. #pangram http://www.rinkworks.com/words/pangrams.shtml";
 
     keywords.stream().anyMatch(tweet::contains);
-    keywords.stream().reduce(false, (Boolean b, String keyword) -> b || tweet.contains(keyword), (l, r) -> l || r);
+    keywords.stream().reduce(false, (b, keyword) -> b || tweet.contains(keyword), (l, r) -> l || r);
 ```
 
 ## 4. Read in a File^
@@ -57,7 +57,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ## 6. Filter list of numbers
 
 ```java
-    Map<String, List<Integer>> result = Arrays.asList(49, 58, 76, 82, 88, 90).stream().collect(groupingBy(forPredicate((Integer i) -> i > 60, "passed", "failed")));
+    Map<String, List<Integer>> result = Arrays.asList(49, 58, 76, 82, 88, 90).stream().collect(groupingBy(forPredicate(i -> i > 60, "passed", "failed")));
 ```
 
 ## 7. Fetch and Parse an XML web service^^
@@ -91,12 +91,12 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
     // Print the names of albums that have at least one track rated four or higher, sorted by name.
     albums.stream()
       .filter(a -> a.tracks.stream().anyMatch(t -> (t.rating >= 4)))
-      .sorted(comparing((Album album) -> album.name))
+      .sorted(comparing(album -> album.name))
       .forEach(album -> System.out.println(album.name));
 
     // Merge tracks from all albums
     List<Track> allTracks = albums.stream()
-      .flatMap((Album album) -> album.tracks.stream())
+      .flatMap(album -> album.tracks.stream())
       .collect(toList());
 
     // Group album tracks by rating
