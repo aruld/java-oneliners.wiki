@@ -43,7 +43,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
       List<String> fileLines = reader.lines().collect(toCollection(LinkedList<String>::new));
     }
 
-    try (CloseableStream<String> lines = Files.lines(new File("data.txt").toPath(), Charset.defaultCharset())) {
+    try (Stream<String> lines = Files.lines(new File("data.txt").toPath(), Charset.defaultCharset())) {
       List<String> fileLines = lines.collect(toCollection(LinkedList<String>::new));
     }
 ```
