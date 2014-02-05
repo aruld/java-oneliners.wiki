@@ -25,11 +25,11 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ## 3. Verify if Exists in a String
 
 ```java
-    final List<String> keywords = Arrays.asList("brown", "fox", "dog", "pangram");
+    final Stream<String> keywords = Stream.of("brown", "fox", "dog", "pangram");
     final String tweet = "The quick brown fox jumps over a lazy dog. #pangram http://www.rinkworks.com/words/pangrams.shtml";
 
-    keywords.stream().anyMatch(tweet::contains);
-    keywords.stream().reduce(false, (b, keyword) -> b || tweet.contains(keyword), (l, r) -> l || r);
+    keywords.anyMatch(tweet::contains);
+    keywords.reduce(false, (b, keyword) -> b || tweet.contains(keyword), (l, r) -> l || r);
 ```
 
 ## 4. Read in a File^
@@ -57,7 +57,7 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ## 6. Filter list of numbers
 
 ```java
-    Map<String, List<Integer>> result = Arrays.asList(49, 58, 76, 82, 88, 90).stream().collect(groupingBy(forPredicate(i -> i > 60, "passed", "failed")));
+    Map<String, List<Integer>> result = Stream.of(49, 58, 76, 82, 88, 90).collect(groupingBy(forPredicate(i -> i > 60, "passed", "failed")));
 ```
 
 ## 7. Fetch and Parse an XML web service^^
@@ -70,11 +70,11 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ## 8. Find minimum (or maximum) in a List
 
 ```java
-    int min = Arrays.asList(14, 35, -7, 46, 98).stream().reduce(Integer::min).get();
-    min = Arrays.asList(14, 35, -7, 46, 98).stream().min(Integer::compare).get();
+    int min = Stream.of(14, 35, -7, 46, 98).reduce(Integer::min).get();
+    min = Stream.of(14, 35, -7, 46, 98).min(Integer::compare).get();
 
-    int max = Arrays.asList(14, 35, -7, 46, 98).stream().reduce(Integer::max).get();
-    max = Arrays.asList(14, 35, -7, 46, 98).stream().max(Integer::compare).get();
+    int max = Stream.of(14, 35, -7, 46, 98).reduce(Integer::max).get();
+    max = Stream.of(14, 35, -7, 46, 98).max(Integer::compare).get();
 ```
 
 ## 9. Parallel Processing
