@@ -25,11 +25,11 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ## 3. Verify if Exists in a String
 
 ```java
-    final Stream<String> keywords = Stream.of("brown", "fox", "dog", "pangram");
+    final List<String> keywords = Arrays.asList("brown", "fox", "dog", "pangram");
     final String tweet = "The quick brown fox jumps over a lazy dog. #pangram http://www.rinkworks.com/words/pangrams.shtml";
 
-    keywords.anyMatch(tweet::contains);
-    keywords.reduce(false, (b, keyword) -> b || tweet.contains(keyword), (l, r) -> l || r);
+    keywords.stream().anyMatch(tweet::contains);
+    keywords.stream().reduce(false, (b, keyword) -> b || tweet.contains(keyword), (l, r) -> l || r);
 ```
 
 ## 4. Read in a File^
