@@ -72,9 +72,11 @@ I am replacing Sieve of Eratosthenes with LINQ style builder as the former is te
 ```java
     int min = Stream.of(14, 35, -7, 46, 98).reduce(Integer::min).get();
     min = Stream.of(14, 35, -7, 46, 98).min(Integer::compare).get();
+    min = Stream.of(14, 35, -7, 46, 98).mapToInt(Integer::new).min();
 
     int max = Stream.of(14, 35, -7, 46, 98).reduce(Integer::max).get();
     max = Stream.of(14, 35, -7, 46, 98).max(Integer::compare).get();
+    max = Stream.of(14, 35, -7, 46, 98).mapToInt(Integer::new).max();
 ```
 
 ## 9. Parallel Processing
